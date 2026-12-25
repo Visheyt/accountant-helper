@@ -83,9 +83,9 @@ const canAddProduct = computed(() => props.products.every(isProductComplete))
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: #f0f9ff;
-  color: #0284c7;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
 }
 
 .section-icon svg {

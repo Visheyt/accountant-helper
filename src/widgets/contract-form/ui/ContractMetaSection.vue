@@ -51,11 +51,11 @@ const contractDate = defineModel<string>('contractDate', { required: true })
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
 }
 
 .section-icon svg {

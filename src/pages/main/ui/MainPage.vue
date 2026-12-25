@@ -86,32 +86,32 @@ const {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--color-primary);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgb(37 99 235 / 26%);
+  box-shadow: var(--shadow-primary);
 }
 
 .brand-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
 }
 
 .page-header h1 {
   margin: 0;
-  font-size: 28px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 700;
   color: var(--color-text-strong);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .page-header p {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   color: var(--color-text-muted);
-  font-size: 14.5px;
+  font-size: 13.5px;
 }
 
 .page {

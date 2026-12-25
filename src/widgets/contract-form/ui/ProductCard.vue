@@ -141,15 +141,15 @@ const emit = defineEmits<{
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  min-width: 34px;
+  min-width: 32px;
   height: 28px;
   padding: 0 8px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-primary-soft);
   border: 1px solid var(--color-primary-border);
-  color: var(--color-primary-text);
+  color: var(--color-text-strong);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .compact-input {
@@ -174,12 +174,12 @@ const emit = defineEmits<{
 }
 
 .compact-input:hover:not(:focus) {
-  border-color: #94a3b8;
+  border-color: #757575;
 }
 
 .compact-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 14%);
+  box-shadow: 0 0 0 1px var(--color-primary);
 }
 
 .name-input {
@@ -207,7 +207,7 @@ const emit = defineEmits<{
 
 .remove-icon-btn:hover {
   background: var(--color-danger-soft);
-  border-color: #fca5a5;
+  border-color: #d4b8b8;
 }
 
 .remove-icon-btn svg {

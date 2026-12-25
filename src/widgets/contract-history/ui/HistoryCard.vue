@@ -56,9 +56,9 @@ const emit = defineEmits<{
 }
 
 .history-card:hover {
-  border-color: var(--color-primary-border);
-  box-shadow: 0 6px 18px rgb(15 23 42 / 6%);
-  transform: translateY(-1px);
+  border-color: var(--color-border-hover);
+  background: var(--color-surface-subtle);
+  box-shadow: var(--shadow-card);
 }
 
 .history-card-body {

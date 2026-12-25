@@ -34,34 +34,31 @@ withDefaults(
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 9px 14px;
+  padding: 8px 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
+  letter-spacing: 0.015em;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease,
-    transform 0.12s ease,
-    opacity 0.16s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .base-button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 22%);
-}
-
-.base-button:active:not(:disabled) {
-  transform: translateY(1px);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .base-button:disabled {
-  opacity: 0.65;
+  opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .base-button.is-loading {
@@ -69,30 +66,28 @@ withDefaults(
 }
 
 .variant-primary {
-  min-height: 48px;
+  min-height: 44px;
   padding: 0 24px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: var(--color-primary);
   color: #ffffff;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 500;
   box-shadow: var(--shadow-primary);
 }
 
 .variant-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: var(--color-primary-hover);
   box-shadow: var(--shadow-primary-hover);
-  transform: translateY(-1px);
 }
 
 .variant-secondary {
-  border-color: var(--color-primary-border);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-text);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text-strong);
 }
 
 .variant-secondary:hover:not(:disabled) {
-  background: var(--color-primary-soft-hover);
-  border-color: #93c5fd;
+  background: var(--color-surface-muted);
+  border-color: #9e9e9e;
 }
 
 .variant-danger {
@@ -103,6 +98,6 @@ withDefaults(
 
 .variant-danger:hover:not(:disabled) {
   background: var(--color-danger-soft);
-  border-color: #fca5a5;
+  border-color: #d4b8b8;
 }
 </style>

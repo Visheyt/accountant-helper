@@ -75,8 +75,7 @@ const emit = defineEmits<{
   padding: 22px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: rgb(255 255 255 / 78%);
-  backdrop-filter: blur(8px);
+  background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -128,14 +127,14 @@ const emit = defineEmits<{
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 22px;
+  min-width: 22px;
+  height: 20px;
   padding: 0 7px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-text);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-strong);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .history-header :deep(.base-button) {

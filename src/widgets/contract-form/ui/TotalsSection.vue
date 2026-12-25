@@ -67,9 +67,10 @@ defineProps<{
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: var(--color-success-soft);
-  color: var(--color-success);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  border: 1px solid var(--color-success-border);
+  color: var(--color-success-text);
 }
 
 .section-icon svg {
@@ -118,7 +119,7 @@ defineProps<{
   gap: 8px 16px;
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px solid #b7ded0;
+  border-top: 1px solid var(--color-success-border);
 }
 
 .grand-label {

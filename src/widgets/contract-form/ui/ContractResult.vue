@@ -95,13 +95,13 @@ defineProps<{
 .result-meta {
   margin: 2px 0 0;
   font-size: 13.5px;
-  color: #065f46;
+  color: var(--color-success-text);
 }
 
 .director-line {
   margin: 12px 0 0;
   font-size: 13.5px;
-  color: #065f46;
+  color: var(--color-success-text);
 }
 
 .result-products {
@@ -115,7 +115,7 @@ defineProps<{
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   background: rgb(255 255 255 / 80%);
-  border: 1px solid #ccebd9;
+  border: 1px solid var(--color-success-border);
 }
 
 .product-top {
@@ -158,7 +158,7 @@ defineProps<{
   gap: 12px;
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 1px solid #a7f3d0;
+  border-top: 1px solid var(--color-success-border);
   color: var(--color-success-text);
 }
 
