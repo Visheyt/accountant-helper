@@ -1,76 +1,166 @@
-# accountant-helper
+# Генератор договоров (`accountant-helper`)
 
-This template should help get you started developing with Vue 3 in Vite.
+Веб-приложение для бухгалтерии, которое помогает быстро формировать **договор купли-продажи**, **спецификацию №1** и **протокол согласования договорной цены** в формате **PDF**.
 
-## Recommended IDE Setup
+Интерфейс выполнен в сдержанном монохромном **Material Design** (чёрный, серый, белый и мягкие пастельные акценты).
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+---
 
-This project replaces its workspace TypeScript package with [typescript-native-bridge](https://github.com/johnsoncodehk/typescript-native-bridge). Command-line tools use the bridge automatically. To use it in VS Code after installing dependencies, accept the prompt to use the workspace TypeScript version. If the prompt does not appear, run **TypeScript: Select TypeScript Version** and choose **Use Workspace Version**.
+## Возможности
 
-## Recommended Browser Setup
+- **Данные договора**: ввод номера и даты подписания (автоматически форматируется в `ДД.ММ.ГГГГг.`).
+- **Несколько товарных позиций**:
+  - компактные карточки товаров в 2 строки;
+  - добавление и удаление позиций (кнопка **«+ Добавить»** неактивна, пока не заполнены все обязательные поля текущих товаров);
+  - поддержка дробного количества (`min="0.001"`, до 6 знаков после запятой в PDF).
+- **Точные денежные расчёты**:
+  - все вычисления выполняются в целых тийинах (`toCents` / `fromCents`) с поправкой от ошибок плавающей точки IEEE-754;
+  - в каждой позиции и в общих итогах всегда соблюдается равенство **без НДС + НДС = с НДС**;
+  - в таблицу PDF передаётся исходная цена за единицу без обратного деления.
+- **Сумма прописью**: автоматический перевод итоговой суммы и суммы НДС в текст на русском языке (включая тийины).
+- **Покупатель и реквизиты**: наименование, директор, адрес, р/сч, банк, МФО, ИНН, ОКЭД. Необязательные поля при пропуске заменяются в PDF на линии (`_______________`) для ручного заполнения.
+- **Генерация PDF**: динамическая (ленивая) загрузка `pdfmake` и встроенных шрифтов `vfs_fonts` только в момент скачивания, чтобы не замедлять загрузку страницы.
+- **История договоров (`localStorage`)**:
+  - автоматическое сохранение после скачивания PDF (лимит — **50 записей**);
+  - дедупликация по номеру договора, дате и покупателю;
+  - восстановление (копирование) любого договора в форму в один клик;
+  - удаление отдельных записей и полная очистка истории;
+  - обратная совместимость со старыми записями, где сохранялось поле `amountWithVat`.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+---
 
-## Type Support for `.vue` Imports in TS
+## Стек технологий
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- **Vue 3** (`<script setup>`, `defineModel`, Composition API)
+- **TypeScript** (`strict`, `noUncheckedIndexedAccess: true`)
+- **Vite 8** + **Vue Router 5**
+- **pdfmake 0.2** (генерация PDF на клиенте)
+- **oxlint** + **ESLint** + **Prettier**
+- **Vitest** + **Playwright**
 
-## Customize configuration
+---
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Архитектура (Feature-Sliced Design)
 
-## Project Setup
+Проект организован по методологии **Feature-Sliced Design (FSD)**. Зависимости между слоями направлены строго сверху вниз:
 
-```sh
-bun install
+`app` → `pages` → `widgets` → `features` → `entities` → `shared`
+
+Все межслайсовые импорты выполняются через Public API (`index.ts`).
+
+```text
+src/
+├── app/                              # Инициализация приложения, роутер и глобальные стили
+│   ├── router/index.ts               # Конфигурация Vue Router
+│   ├── styles/main.css               # CSS-переменные, палитра, сброс и базовые стили
+│   ├── App.vue                       # Корневой компонент
+│   └── index.ts                      # Создание экземпляра приложения
+│
+├── pages/
+│   └── main/                         # Главная страница
+│       ├── model/
+│       │   └── use-contract-workspace.ts  # Оркестрация формы, расчётов, истории и PDF
+│       ├── ui/
+│       │   └── MainPage.vue          # Компоновка шапки, формы и панели истории
+│       └── index.ts                  # Public API страницы
+│
+├── widgets/
+│   ├── contract-form/                # Виджет формы договора
+│   │   ├── ui/
+│   │   │   ├── ContractForm.vue      # Контейнер формы, кнопка скачивания, вывод ошибки
+│   │   │   ├── ContractMetaSection.vue # Номер и дата договора
+│   │   │   ├── ProductsSection.vue   # Список товаров и кнопка добавления
+│   │   │   ├── ProductCard.vue       # Компактная карточка одной позиции
+│   │   │   ├── TotalsSection.vue     # Общие итоги по договору
+│   │   │   ├── BuyerSection.vue      # Покупатель и его реквизиты
+│   │   │   └── ContractResult.vue    # Карточка подтверждения после создания договора
+│   │   └── index.ts
+│   └── contract-history/             # Виджет боковой панели истории
+│       ├── ui/
+│       │   ├── ContractHistory.vue   # Список записей, счётчик, пустое состояние
+│       │   └── HistoryCard.vue       # Карточка записи с кнопками «Копировать» / «Удалить»
+│       └── index.ts
+│
+├── features/
+│   ├── contract-pdf/                 # Сценарий генерации PDF
+│   │   ├── lib/
+│   │   │   └── number-to-words.ts    # Перевод сумм прописью (сум / тийин)
+│   │   ├── model/
+│   │   │   ├── types.ts              # Типы данных PDF и реквизитов сторон
+│   │   │   ├── seller.ts             # Постоянные реквизиты продавца
+│   │   │   ├── build-document.ts     # Построение структуры документа pdfmake
+│   │   │   └── generate-contract-pdf.ts # Ленивая загрузка pdfmake и скачивание файла
+│   │   └── index.ts
+│   └── contract-history/             # Сценарий работы с историей
+│       ├── model/
+│       │   ├── types.ts              # Тип записи HistoryItem
+│       │   ├── storage.ts            # Чтение, валидация и запись в localStorage
+│       │   └── use-contract-history.ts # Composable управления историей
+│       └── index.ts
+│
+├── entities/
+│   └── contract/                     # Доменная модель договора
+│       ├── model/
+│       │   ├── types.ts              # Типы формы, товаров, итогов и отправленных данных
+│       │   ├── defaults.ts           # Константы и фабрики пустой формы / товара
+│       │   └── calculations.ts       # Расчёты позиций и итогов, валидация, миграция legacy-данных
+│       └── index.ts
+│
+├── shared/                           # Переиспользуемые утилиты и UI-примитивы
+│   ├── lib/
+│   │   ├── money.ts                  # toCents / fromCents
+│   │   └── format.ts                 # formatMoney, formatQuantity, formatDateShort
+│   ├── ui/
+│   │   ├── BaseButton.vue            # Кнопка (primary / secondary / danger)
+│   │   ├── FormField.vue             # Обёртка поля ввода с label
+│   │   ├── SectionCard.vue           # Карточка секции Material Design
+│   │   └── index.ts
+│   └── index.ts
+│
+└── main.ts                           # Точка входа
 ```
 
-### Compile and Hot-Reload for Development
+### Реквизиты продавца
+
+Постоянные данные продавца (наименование, директор, адрес, банк, МФО, ИНН, ОКЭД) находятся в:
+`src/features/contract-pdf/model/seller.ts`.
+
+---
+
+## Команды
 
 ```sh
-bun dev
+# Установка зависимостей
+npm install
+
+# Запуск dev-сервера
+npm run dev
+
+# Проверка типов (vue-tsc) и продакшн-сборка
+npm run build
+
+# Только сборка
+npm run build-only
+
+# Проверка типов
+npm run type-check
+
+# Линтинг (oxlint + eslint)
+npm run lint
+
+# Форматирование кода
+npm run format
+
+# Предпросмотр собранного приложения
+npm run preview
 ```
 
-### Type-Check, Compile and Minify for Production
+### Тесты
 
 ```sh
-bun run build
+# Unit-тесты (Vitest)
+npm run test:unit
+
+# E2E-тесты (Playwright)
+npm run test:e2e
 ```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-bun test:unit
-```
-
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
-
-```sh
-# Install browsers for the first run
-npx playwright install
-
-# When testing on CI, must build the project first
-bun run build
-
-# Runs the end-to-end tests
-bun test:e2e
-# Runs the tests only on Chromium
-bun test:e2e --project=chromium
-# Runs the tests of a specific file
-bun test:e2e tests/example.spec.ts
-# Runs the tests in debug mode
-bun test:e2e --debug
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-bun lint
-```
-# accountant-helper
