@@ -54,8 +54,7 @@ defineProps<{
 
 <style scoped>
 .result {
-  margin-top: 22px;
-  padding: 22px;
+  padding: 20px;
   border: 1px solid var(--color-success-border);
   border-radius: var(--radius-md);
   background: var(--color-success-soft);

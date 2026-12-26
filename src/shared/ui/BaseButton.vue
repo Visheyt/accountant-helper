@@ -40,7 +40,7 @@ withDefaults(
   font: inherit;
   font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -56,7 +56,7 @@ withDefaults(
 }
 
 .base-button:disabled {
-  opacity: 0.45;
+  opacity: 0.42;
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -68,36 +68,38 @@ withDefaults(
 .variant-primary {
   min-height: 44px;
   padding: 0 24px;
-  background: var(--color-primary);
+  background: var(--color-green);
   color: #ffffff;
-  font-weight: 500;
+  font-weight: 600;
   box-shadow: var(--shadow-primary);
 }
 
 .variant-primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+  background: var(--color-green-hover);
   box-shadow: var(--shadow-primary-hover);
 }
 
 .variant-secondary {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
-  color: var(--color-text-strong);
+  border-color: var(--color-green-border);
+  background: var(--color-green-soft);
+  color: var(--color-green-text);
+  font-weight: 600;
 }
 
 .variant-secondary:hover:not(:disabled) {
-  background: var(--color-surface-muted);
-  border-color: #9e9e9e;
+  background: var(--color-green-soft-hover);
+  border-color: var(--color-green);
 }
 
 .variant-danger {
   border-color: var(--color-danger-border);
   background: var(--color-surface);
   color: var(--color-danger);
+  font-weight: 500;
 }
 
 .variant-danger:hover:not(:disabled) {
   background: var(--color-danger-soft);
-  border-color: #d4b8b8;
+  border-color: var(--color-danger);
 }
 </style>

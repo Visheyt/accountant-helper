@@ -17,7 +17,7 @@ withDefaults(
 
 <style scoped>
 .section-card {
-  padding: 24px;
+  padding: 22px 24px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -25,8 +25,8 @@ withDefaults(
 }
 
 .section-card.muted {
-  background: var(--color-success-soft);
-  border-color: var(--color-success-border);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-border);
 }
 
 @media (max-width: 600px) {

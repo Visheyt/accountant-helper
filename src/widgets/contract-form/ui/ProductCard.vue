@@ -116,18 +116,18 @@ const emit = defineEmits<{
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 13px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface-subtle);
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color 0.16s ease,
+    background-color 0.16s ease;
 }
 
 .product-card:hover {
   border-color: var(--color-border-hover);
-  box-shadow: var(--shadow-soft);
+  background: #fafafa;
 }
 
 .top-row {
@@ -143,10 +143,10 @@ const emit = defineEmits<{
   flex-shrink: 0;
   min-width: 32px;
   height: 28px;
-  padding: 0 8px;
-  border-radius: var(--radius-sm);
-  background: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   color: var(--color-text-strong);
   font-size: 12px;
   font-weight: 600;
@@ -174,12 +174,12 @@ const emit = defineEmits<{
 }
 
 .compact-input:hover:not(:focus) {
-  border-color: #757575;
+  border-color: rgb(0 0 0 / 20%);
 }
 
 .compact-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(0 113 227 / 14%);
 }
 
 .name-input {
@@ -207,7 +207,7 @@ const emit = defineEmits<{
 
 .remove-icon-btn:hover {
   background: var(--color-danger-soft);
-  border-color: #d4b8b8;
+  border-color: var(--color-danger);
 }
 
 .remove-icon-btn svg {

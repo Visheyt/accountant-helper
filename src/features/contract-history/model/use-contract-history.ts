@@ -7,9 +7,10 @@ function createHistoryId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 }
 
-export function useContractHistory() {
-  const history = ref<HistoryItem[]>(loadHistory())
+const history = ref<HistoryItem[]>(loadHistory())
+const pendingDraft = ref<HistoryItem | null>(null)
 
+export function useContractHistory() {
   function addItem(formData: ContractFormData): void {
     const snapshot: ContractFormData = JSON.parse(JSON.stringify(formData))
 
@@ -45,10 +46,22 @@ export function useContractHistory() {
     persistHistory(history.value)
   }
 
+  function selectForCopy(item: HistoryItem): void {
+    pendingDraft.value = item
+  }
+
+  function consumePendingDraft(): HistoryItem | null {
+    const item = pendingDraft.value
+    pendingDraft.value = null
+    return item
+  }
+
   return {
     history,
     addItem,
     removeItem,
     clearHistory,
+    selectForCopy,
+    consumePendingDraft,
   }
 }

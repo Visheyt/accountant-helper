@@ -57,12 +57,13 @@ withDefaults(
 }
 
 .form-field :deep(input:hover:not(:focus)) {
-  border-color: #757575;
+  border-color: rgb(0 0 0 / 20%);
 }
 
 .form-field :deep(input:focus) {
+  background: var(--color-surface);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(0 113 227 / 14%);
 }
 
 @media (max-width: 600px) {

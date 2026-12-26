@@ -30,8 +30,8 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="contract-form-widget">
-    <form class="form" @submit.prevent="emit('submit')">
+  <form class="form-layout" @submit.prevent="emit('submit')">
+    <div class="form-main">
       <ContractMetaSection
         v-model:contract-number="form.contractNumber"
         v-model:contract-date="form.contractDate"
@@ -44,18 +44,20 @@ const emit = defineEmits<{
         @remove="emit('removeProduct', $event)"
       />
 
-      <TotalsSection
-        :items-count="form.products.length"
-        :totals="totals"
-      />
-
       <BuyerSection
         v-model:buyer-name="form.buyerName"
         v-model:buyer-director="form.buyerDirector"
         v-model:buyer="form.buyer"
       />
+    </div>
 
-      <div class="submit-row">
+    <aside class="form-aside">
+      <TotalsSection
+        :items-count="form.products.length"
+        :totals="totals"
+      />
+
+      <div class="actions-card">
         <BaseButton
           class="submit-button"
           type="submit"
@@ -81,34 +83,58 @@ const emit = defineEmits<{
           {{ isGenerating ? 'Создание PDF…' : 'Скачать договор (PDF)' }}
         </BaseButton>
 
-        <span class="submit-hint">Договор автоматически сохранится в историю</span>
+        <p class="submit-hint">
+          Договор автоматически сохранится во вкладке «История»
+        </p>
+
+        <p v-if="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </p>
       </div>
 
-      <p v-if="errorMessage" class="error-message">
-        {{ errorMessage }}
-      </p>
-    </form>
-
-    <ContractResult v-if="submittedData" :data="submittedData" />
-  </div>
+      <ContractResult v-if="submittedData" :data="submittedData" />
+    </aside>
+  </form>
 </template>
 
 <style scoped>
-.contract-form-widget {
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(310px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.form-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   min-width: 0;
 }
 
-.form {
+.form-aside {
+  position: sticky;
+  top: 88px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
+  min-width: 0;
 }
 
-.submit-row {
+.actions-card {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 46px;
 }
 
 .btn-icon {
@@ -132,28 +158,29 @@ const emit = defineEmits<{
 }
 
 .submit-hint {
-  font-size: 13px;
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
   color: var(--color-text-muted);
 }
 
 .error-message {
-  margin: 0;
-  padding: 12px 14px;
+  margin: 4px 0 0;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-danger-border);
   background: var(--color-danger-soft);
   color: var(--color-danger);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
-@media (max-width: 600px) {
-  .submit-button {
-    width: 100%;
+@media (max-width: 1024px) {
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .submit-hint {
-    width: 100%;
-    text-align: center;
+  .form-aside {
+    position: static;
   }
 }
 </style>

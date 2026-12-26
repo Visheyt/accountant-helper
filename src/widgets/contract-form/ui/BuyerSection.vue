@@ -111,7 +111,9 @@ const buyer = defineModel<BuyerDetails>('buyer', { required: true })
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-surface-muted);
 }
 
 .section-icon {

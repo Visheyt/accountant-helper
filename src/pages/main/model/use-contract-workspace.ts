@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import {
   calculateProduct,
   calculateTotals,
@@ -20,7 +20,7 @@ export function useContractWorkspace() {
   const errorMessage = ref('')
   const submittedData = ref<SubmittedContract | null>(null)
 
-  const { history, addItem, removeItem, clearHistory } = useContractHistory()
+  const { addItem, consumePendingDraft } = useContractHistory()
 
   const calculatedProducts = computed(() => form.value.products.map(calculateProduct))
   const totals = computed(() => calculateTotals(calculatedProducts.value))
@@ -64,7 +64,14 @@ export function useContractWorkspace() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  onMounted(() => {
+    const draft = consumePendingDraft()
+    if (draft) applyHistory(draft)
+  })
+
   async function submitForm(): Promise<void> {
+    if (isGenerating.value) return
+
     const snapshot: SubmittedContract = {
       contractNumber: form.value.contractNumber,
       contractDate: form.value.contractDate,
@@ -75,7 +82,6 @@ export function useContractWorkspace() {
       totals: { ...totals.value },
     }
 
-    submittedData.value = snapshot
     errorMessage.value = ''
     isGenerating.value = true
 
@@ -99,8 +105,10 @@ export function useContractWorkspace() {
         totals: { ...snapshot.totals },
       })
 
+      submittedData.value = snapshot
       addItem(form.value)
     } catch (error) {
+      submittedData.value = null
       console.error('Ошибка генерации PDF:', error)
       errorMessage.value = 'Не удалось создать PDF. Подробности в консоли.'
     } finally {
@@ -115,12 +123,8 @@ export function useContractWorkspace() {
     submittedData,
     isGenerating,
     errorMessage,
-    history,
     addProduct,
     removeProduct,
-    applyHistory,
-    removeHistoryItem: removeItem,
-    clearHistory,
     submitForm,
   }
 }

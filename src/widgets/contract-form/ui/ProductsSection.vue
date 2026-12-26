@@ -69,6 +69,8 @@ const canAddProduct = computed(() => props.products.every(isProductComplete))
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-surface-muted);
 }
 
 .heading-left {

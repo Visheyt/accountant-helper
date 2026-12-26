@@ -8,5 +8,10 @@ export const router = createRouter({
       name: 'home',
       component: () => import('@/pages/main').then((m) => m.MainPage),
     },
+    {
+      path: '/history',
+      name: 'history',
+      component: () => import('@/pages/history').then((m) => m.HistoryPage),
+    },
   ],
 })
