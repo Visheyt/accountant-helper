@@ -44,18 +44,19 @@ const emit = defineEmits<{
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-surface-subtle);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   transition:
     border-color 0.16s ease,
-    background-color 0.16s ease;
+    box-shadow 0.16s ease;
 }
 
 .history-card:hover {
   border-color: var(--color-border-hover);
-  background: #fafafa;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 6%), 0 10px 26px rgb(0 0 0 / 6%);
 }
 
 .history-card-body {

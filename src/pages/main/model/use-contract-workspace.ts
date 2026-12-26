@@ -13,13 +13,13 @@ import {
 import { useContractHistory, type HistoryItem } from '@/features/contract-history'
 import { generateContractPdf } from '@/features/contract-pdf'
 
-export function useContractWorkspace() {
-  const form = ref<ContractFormData>(createEmptyContractForm())
-  const nextProductId = ref(2)
-  const isGenerating = ref(false)
-  const errorMessage = ref('')
-  const submittedData = ref<SubmittedContract | null>(null)
+const form = ref<ContractFormData>(createEmptyContractForm())
+const nextProductId = ref(2)
+const isGenerating = ref(false)
+const errorMessage = ref('')
+const submittedData = ref<SubmittedContract | null>(null)
 
+export function useContractWorkspace() {
   const { addItem, consumePendingDraft } = useContractHistory()
 
   const calculatedProducts = computed(() => form.value.products.map(calculateProduct))
