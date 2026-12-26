@@ -19,4 +19,5 @@ export {
   calculateTotals,
   isProductComplete,
   normalizeLegacyProduct,
+  validateContractForm,
 } from './model/calculations'

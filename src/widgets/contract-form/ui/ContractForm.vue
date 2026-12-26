@@ -5,6 +5,7 @@ import type {
   ContractTotals,
   SubmittedContract,
 } from '@/entities/contract'
+import { useSaveDirectory } from '@/features/contract-pdf'
 import { BaseButton } from '@/shared'
 import BuyerSection from './BuyerSection.vue'
 import ContractMetaSection from './ContractMetaSection.vue'
@@ -27,10 +28,12 @@ const emit = defineEmits<{
   addProduct: []
   removeProduct: [id: number]
 }>()
+
+const { isDesktop, saveDirectory, chooseSaveDirectory } = useSaveDirectory()
 </script>
 
 <template>
-  <form class="form-layout" @submit.prevent="emit('submit')">
+  <form class="form-layout" novalidate @submit.prevent="emit('submit')">
     <div class="form-main">
       <ContractMetaSection
         v-model:contract-number="form.contractNumber"
@@ -58,6 +61,25 @@ const emit = defineEmits<{
       />
 
       <div class="actions-card">
+        <div v-if="isDesktop" class="save-dir-box">
+          <div class="save-dir-info">
+            <span class="save-dir-label">Папка сохранения</span>
+            <span
+              class="save-dir-path"
+              :title="saveDirectory || undefined"
+            >
+              {{ saveDirectory || 'Не выбрана — спросим при сохранении' }}
+            </span>
+          </div>
+          <BaseButton
+            variant="secondary"
+            class="dir-button"
+            @click="chooseSaveDirectory"
+          >
+            {{ saveDirectory ? 'Сменить' : 'Выбрать' }}
+          </BaseButton>
+        </div>
+
         <BaseButton
           class="submit-button"
           type="submit"
@@ -80,7 +102,13 @@ const emit = defineEmits<{
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" x2="12" y1="15" y2="3" />
           </svg>
-          {{ isGenerating ? 'Создание PDF…' : 'Скачать договор (PDF)' }}
+          {{
+            isGenerating
+              ? 'Создание PDF…'
+              : isDesktop
+                ? 'Сохранить договор (PDF)'
+                : 'Скачать договор (PDF)'
+          }}
         </BaseButton>
 
         <p class="submit-hint">
@@ -124,12 +152,50 @@ const emit = defineEmits<{
 .actions-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 18px 20px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+}
+
+.save-dir-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+}
+
+.save-dir-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.save-dir-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.save-dir-path {
+  font-size: 12.5px;
+  color: var(--color-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dir-button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 12.5px;
 }
 
 .submit-button {

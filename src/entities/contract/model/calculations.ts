@@ -2,6 +2,7 @@ import { fromCents, toCents } from '@/shared/lib/money'
 import { DEFAULT_UNIT, DEFAULT_VAT_RATE } from './defaults'
 import type {
   CalculatedProduct,
+  ContractFormData,
   ContractTotals,
   LegacyProduct,
   ProductItem,
@@ -75,6 +76,51 @@ export function isProductComplete(product: ProductItem): boolean {
     Number.isFinite(product.vatRate) && product.vatRate >= 0 && product.vatRate <= 100
 
   return hasName && hasUnit && hasQuantity && hasPrice && hasVatRate
+}
+
+/**
+ * Returns a Russian validation error message for the contract form, or `null` when valid.
+ */
+export function validateContractForm(form: ContractFormData): string | null {
+  if (!form.contractNumber.trim()) {
+    return 'Укажите номер договора.'
+  }
+
+  if (!form.contractDate) {
+    return 'Укажите дату договора.'
+  }
+
+  for (let i = 0; i < form.products.length; i++) {
+    const product = form.products[i]
+    if (!product) continue
+    const label = `Товар №${i + 1}`
+
+    if (!product.name.trim()) {
+      return `${label}: укажите наименование товара.`
+    }
+    if (!product.unit.trim()) {
+      return `${label}: укажите единицу измерения.`
+    }
+    if (!Number.isFinite(product.quantity) || product.quantity < 0.001) {
+      return `${label}: количество должно быть не меньше 0,001.`
+    }
+    if (
+      product.amountWithoutVat === null ||
+      !Number.isFinite(product.amountWithoutVat) ||
+      product.amountWithoutVat < 0.01
+    ) {
+      return `${label}: цена без НДС должна быть не меньше 0,01 сум.`
+    }
+    if (!Number.isFinite(product.vatRate) || product.vatRate < 0 || product.vatRate > 100) {
+      return `${label}: ставка НДС должна быть от 0 до 100%.`
+    }
+  }
+
+  if (!form.buyerName.trim()) {
+    return 'Укажите наименование покупателя / партнёра.'
+  }
+
+  return null
 }
 
 /**

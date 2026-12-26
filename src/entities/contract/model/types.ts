@@ -56,4 +56,5 @@ export interface SubmittedContract {
   buyer: BuyerDetails
   products: CalculatedProduct[]
   totals: ContractTotals
+  savedPath?: string
 }

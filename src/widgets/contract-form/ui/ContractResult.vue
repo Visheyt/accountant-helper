@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { SubmittedContract } from '@/entities/contract'
-import { formatDateShort, formatMoney } from '@/shared'
+import { formatDateShort, formatMoney, formatQuantity } from '@/shared'
 
 defineProps<{
   data: SubmittedContract
@@ -27,6 +27,10 @@ defineProps<{
       Директор: <strong>{{ data.buyerDirector }}</strong>
     </p>
 
+    <p v-if="data.savedPath" class="saved-path">
+      Сохранено: <strong>{{ data.savedPath }}</strong>
+    </p>
+
     <div class="result-products">
       <div
         v-for="product in data.products"
@@ -35,7 +39,7 @@ defineProps<{
       >
         <div class="product-top">
           <strong>{{ product.name }}</strong>
-          <span class="qty-pill">{{ product.quantity }} {{ product.unit }}</span>
+          <span class="qty-pill">{{ formatQuantity(product.quantity) }} {{ product.unit }}</span>
         </div>
         <div class="product-amounts">
           <span>Без НДС: <b class="tabular-nums">{{ formatMoney(product.netAmount) }}</b></span>
@@ -97,10 +101,12 @@ defineProps<{
   color: var(--color-success-text);
 }
 
-.director-line {
+.director-line,
+.saved-path {
   margin: 12px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--color-success-text);
+  overflow-wrap: anywhere;
 }
 
 .result-products {

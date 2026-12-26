@@ -6,6 +6,7 @@ import {
   createEmptyProduct,
   isProductComplete,
   normalizeLegacyProduct,
+  validateContractForm,
   type ContractFormData,
   type LegacyProduct,
   type SubmittedContract,
@@ -72,6 +73,12 @@ export function useContractWorkspace() {
   async function submitForm(): Promise<void> {
     if (isGenerating.value) return
 
+    const validationError = validateContractForm(form.value)
+    if (validationError) {
+      errorMessage.value = validationError
+      return
+    }
+
     const snapshot: SubmittedContract = {
       contractNumber: form.value.contractNumber,
       contractDate: form.value.contractDate,
@@ -86,7 +93,7 @@ export function useContractWorkspace() {
     isGenerating.value = true
 
     try {
-      await generateContractPdf({
+      const result = await generateContractPdf({
         contractNumber: snapshot.contractNumber,
         contractDate: snapshot.contractDate,
         buyerName: snapshot.buyerName,
@@ -105,7 +112,13 @@ export function useContractWorkspace() {
         totals: { ...snapshot.totals },
       })
 
-      submittedData.value = snapshot
+      if (!result) {
+        return
+      }
+
+      submittedData.value = result.savedPath
+        ? { ...snapshot, savedPath: result.savedPath }
+        : snapshot
       addItem(form.value)
     } catch (error) {
       submittedData.value = null
