@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import type { HistoryItem } from '@/features/contract-history'
-import { BaseButton } from '@/shared'
 import HistoryCard from './HistoryCard.vue'
 
 defineProps<{
@@ -11,7 +10,6 @@ defineProps<{
 const emit = defineEmits<{
   copy: [item: HistoryItem]
   remove: [id: string]
-  clear: []
 }>()
 </script>
 
@@ -25,14 +23,6 @@ const emit = defineEmits<{
         </div>
         <p class="subtitle">Сохранённые договоры можно скопировать в форму в один клик</p>
       </div>
-
-      <BaseButton
-        v-if="items.length"
-        variant="danger"
-        @click="emit('clear')"
-      >
-        Очистить историю
-      </BaseButton>
     </div>
 
     <div v-if="!items.length" class="history-empty">
@@ -173,9 +163,9 @@ const emit = defineEmits<{
 }
 
 .history-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;

@@ -40,12 +40,6 @@ export function useContractHistory() {
     persistHistory(history.value)
   }
 
-  function clearHistory(): void {
-    if (!window.confirm('Очистить всю историю договоров?')) return
-    history.value = []
-    persistHistory(history.value)
-  }
-
   function selectForCopy(item: HistoryItem): void {
     pendingDraft.value = item
   }
@@ -60,7 +54,6 @@ export function useContractHistory() {
     history,
     addItem,
     removeItem,
-    clearHistory,
     selectForCopy,
     consumePendingDraft,
   }

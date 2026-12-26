@@ -4,7 +4,7 @@ import { useContractHistory, type HistoryItem } from '@/features/contract-histor
 import { ContractHistory } from '@/widgets/contract-history'
 
 const router = useRouter()
-const { history, removeItem, clearHistory, selectForCopy } = useContractHistory()
+const { history, removeItem, selectForCopy } = useContractHistory()
 
 function handleCopy(item: HistoryItem): void {
   selectForCopy(item)
@@ -17,6 +17,5 @@ function handleCopy(item: HistoryItem): void {
     :items="history"
     @copy="handleCopy"
     @remove="removeItem"
-    @clear="clearHistory"
   />
 </template>

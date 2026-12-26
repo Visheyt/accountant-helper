@@ -15,8 +15,8 @@ const emit = defineEmits<{
 <template>
   <li class="history-card">
     <div class="history-card-body">
-      <div class="history-card-top">
-        <strong class="contract-num">Договор №{{ item.data.contractNumber }}</strong>
+      <div class="history-meta">
+        <span class="contract-num">Договор №{{ item.data.contractNumber }}</span>
         <span class="date-chip tabular-nums">{{ formatDateShort(item.data.contractDate) }}</span>
       </div>
 
@@ -42,9 +42,10 @@ const emit = defineEmits<{
 <style scoped>
 .history-card {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
@@ -60,47 +61,67 @@ const emit = defineEmits<{
 }
 
 .history-card-body {
+  flex: 1;
   min-width: 0;
 }
 
-.history-card-top {
+.history-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
+  gap: 10px;
+}
+
+.history-company {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 .contract-num {
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-text-strong);
 }
 
 .date-chip {
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--color-surface-muted);
-  color: var(--color-text-muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.history-company {
-  margin: 6px 0 0;
-  font-size: 13.5px;
-  color: var(--color-text-muted);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  color: var(--color-text-strong);
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .history-actions {
   display: flex;
+  flex-shrink: 0;
   gap: 8px;
 }
 
 .history-actions :deep(.base-button) {
-  padding: 7px 12px;
-  font-size: 13px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+}
+
+@media (max-width: 640px) {
+  .history-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .history-company {
+    font-size: 16.5px;
+  }
+
+  .history-actions {
+    justify-content: flex-end;
+  }
 }
 </style>
