@@ -12,7 +12,6 @@ export interface ProductItem {
   name: string
   unit: string
   quantity: number
-  /** Price per single unit of measure, excluding VAT. */
   amountWithoutVat: number | null
   vatRate: number
 }

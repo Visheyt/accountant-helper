@@ -1,5 +1,4 @@
 :root {
-  /* Apple neutral system palette */
   --color-background: #f5f5f7;
   --color-surface: #ffffff;
   --color-surface-subtle: #f5f5f7;
@@ -15,7 +14,6 @@
   --color-text-muted: #6e6e73;
   --color-placeholder: #86868b;
 
-  /* Subtle system accents */
   --color-accent: #1d1d1f;
   --color-accent-hover: #000000;
   --color-accent-soft: #f5f5f7;
@@ -28,7 +26,6 @@
   --color-primary-border: rgb(0 0 0 / 10%);
   --color-primary-text: #1d1d1f;
 
-  /* Apple Green (positive / add / download / copy) */
   --color-green: #248a3d;
   --color-green-hover: #1e7332;
   --color-green-soft: #eef8f0;
@@ -36,25 +33,21 @@
   --color-green-border: rgb(36 138 61 / 22%);
   --color-green-text: #1f6f33;
 
-  /* Apple Red (destructive / remove / errors) */
   --color-danger: #d70015;
   --color-danger-hover: #b80012;
   --color-danger-soft: #fff2f2;
   --color-danger-border: rgb(215 0 21 / 20%);
 
-  /* Semantic aliases */
   --color-success: var(--color-green);
   --color-success-soft: var(--color-green-soft);
   --color-success-border: var(--color-green-border);
   --color-success-text: var(--color-green-text);
 
-  /* Smooth Apple radii */
   --radius-sm: 10px;
   --radius-card: 14px;
   --radius-md: 18px;
   --radius-pill: 999px;
 
-  /* Ambient Apple elevation */
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 3%);
   --shadow-card: 0 1px 3px rgb(0 0 0 / 4%), 0 8px 24px rgb(0 0 0 / 4%);
   --shadow-primary: 0 2px 6px rgb(36 138 61 / 22%);

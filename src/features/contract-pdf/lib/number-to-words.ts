@@ -107,7 +107,6 @@ export function numberToWords(value: number): string {
   return parts.join(' ')
 }
 
-/** 46004000 -> "Сорок шесть миллионов четыре тысячи сум" (+ тийины, если есть) */
 export function amountToWords(value: number): string {
   const cents = toCents(Math.max(0, value))
   const sums = Math.floor(cents / 100)

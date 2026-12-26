@@ -20,11 +20,6 @@ function clampNonNegative(value: unknown): number {
   return Math.max(0, num)
 }
 
-/**
- * Calculates totals for a single product line in integer minor units (tiyin)
- * to avoid floating-point rounding drift.
- * `amountWithoutVat` is the unit price; returned amounts cover the full quantity.
- */
 export function calculateProduct(product: ProductItem): CalculatedProduct {
   const unitPrice = clampNonNegative(product.amountWithoutVat)
   const quantity = clampNonNegative(product.quantity)
@@ -61,9 +56,6 @@ export function calculateTotals(products: CalculatedProduct[]): ContractTotals {
   }
 }
 
-/**
- * Returns true when all required fields of a product line are filled with valid values.
- */
 export function isProductComplete(product: ProductItem): boolean {
   const hasName = product.name.trim().length > 0
   const hasUnit = product.unit.trim().length > 0
@@ -78,9 +70,6 @@ export function isProductComplete(product: ProductItem): boolean {
   return hasName && hasUnit && hasQuantity && hasPrice && hasVatRate
 }
 
-/**
- * Returns a Russian validation error message for the contract form, or `null` when valid.
- */
 export function validateContractForm(form: ContractFormData): string | null {
   if (!form.contractNumber.trim()) {
     return 'Укажите номер договора.'
@@ -123,10 +112,6 @@ export function validateContractForm(form: ContractFormData): string | null {
   return null
 }
 
-/**
- * Converts a stored product (including legacy records with `amountWithVat`)
- * into the current `ProductItem` shape.
- */
 export function normalizeLegacyProduct(product: LegacyProduct, id: number): ProductItem {
   const rate = clampVatRate(product.vatRate ?? DEFAULT_VAT_RATE)
   let net: number | null = null

@@ -13,7 +13,6 @@ export interface PdfProduct {
 
 export interface ContractPdfData {
   contractNumber: string
-  /** ISO date string (YYYY-MM-DD) from `<input type="date">` */
   contractDate: string
   buyerName: string
   buyerDirector: string

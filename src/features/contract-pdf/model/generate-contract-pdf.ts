@@ -25,7 +25,6 @@ interface VfsFontsModule {
 
 export interface GeneratePdfResult {
   filename: string
-  /** Present only when saved directly to disk in the Tauri desktop app. */
   savedPath?: string
 }
 
@@ -44,12 +43,6 @@ function getPdfBuffer(doc: PdfDocumentInstance): Promise<Uint8Array> {
   })
 }
 
-/**
- * Generates the contract PDF.
- * - In desktop (Tauri): saves directly into the chosen folder (prompting once if none is set).
- * - In web: triggers the standard browser file download.
- * Returns `null` if the user cancels the desktop folder picker.
- */
 export async function generateContractPdf(
   data: ContractPdfData,
 ): Promise<GeneratePdfResult | null> {
